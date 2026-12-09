@@ -26,9 +26,10 @@ const gens = {
     const fs = []; for (let a = 2; a <= G / 2; a++) if (G % a === 0 && G / a <= 12 && a <= 12) fs.push(a);
     if (!fs.length) return null;
     const a = pick(fs, r); let b = G / a;
-    if (!want) { b = b + pick([-1, 1], r); if (b < 2) b = G / a + 1; return { label: `${a} × ${b}`, v: Q(a * b) }; }
-    if (diff === 'hard' && r() < 0.35) { const fs2 = []; for (let c = 2; c < b; c++) if (b % c === 0) fs2.push(c); if (fs2.length) { const c = pick(fs2, r); return { label: `${a} × ${c} × ${b / c}`, v: Q(G) }; } }
-    return { label: `${a} × ${b}`, v: Q(G) };
+    if (!want) { b = b + pick([-1, 1], r); if (b < 2) b = G / a + 1; }
+    // тройное произведение — и у верных, и у неверных, чтобы вид не выдавал ответ
+    if (diff === 'hard' && r() < 0.35) { const fs2 = []; for (let c = 2; c < b; c++) if (b % c === 0) fs2.push(c); if (fs2.length) { const c = pick(fs2, r); return { label: `${a} × ${c} × ${b / c}`, v: Q(a * b) }; } }
+    return { label: `${a} × ${b}`, v: Q(a * b) };
   },
   div(G, diff, r, want) {
     const T = want ? G : G + pick([-1, 1, 2, -2], r); if (T < 1) return null;

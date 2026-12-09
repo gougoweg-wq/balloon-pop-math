@@ -1,0 +1,9 @@
+{
+  "id": "balloon-pop-math",
+  "title_ru": "Шарики-пушка",
+  "title_en": "Balloon Blast",
+  "topics": ["add", "sub", "mul", "div", "mix", "frac", "pct", "eq"],
+  "difficulties": ["easy", "medium", "hard"],
+  "thumbnail": "thumb.webp",
+  "entry": "index.html"
+}
